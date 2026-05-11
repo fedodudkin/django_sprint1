@@ -1,8 +1,11 @@
 {% extends 'base.html' %}
 {% block title %}
-  {# Надо исправить: Соблюдаем отступы: контент внутри блока на 2 пробела вправо, аналогично ниже #}
-  Публикации в категории -  {{ category_slug }}
+  Публикации в категории - {{ category }}
 {% endblock %}
 {% block content %}
-  <h1>Публикации в категории - {{ category_slug }}</h1>
+  <h1>Публикации в категории - {{ category }}</h1>
+  {% for post in posts %}
+    <hr>
+    {% include 'blog/includes/post_card.html' %}
+  {% endfor %}
 {% endblock %}
